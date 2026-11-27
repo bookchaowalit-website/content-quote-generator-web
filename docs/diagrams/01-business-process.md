@@ -8,8 +8,9 @@ Last reviewed: 2026-11-28 · commit `febe3c9`
 
 ```mermaid
 flowchart LR
-  AUTHOR["owner/AI แก้ QUOTES ใน lib/quotes.ts"] --> CI["CI: lint, typecheck, tests, build, security scan"]
-  CI --> DEPLOY["Vercel production (CLI; push main ไม่ deploy [ต้องยืนยัน])"]
+  AUTHOR["owner/AI แก้ QUOTES ใน lib/quotes.ts"] --> PR["push / PR"]
+  PR --> CI["CI: lint, typecheck, tests, build, security scan (ไม่ deploy)"]
+  OWNER["owner รัน Vercel CLI"] --> DEPLOY["Vercel production [ต้องยืนยัน: Git link และเวอร์ชันที่รันจริง]"]
   VISITOR["ผู้เยี่ยมชม"] --> PAGE["หน้า / (App shell, client component)"]
   DEPLOY --> PAGE
   PAGE --> LOAD["อ่าน localStorage quote-desk-saved-v1 ผ่าน parseSaved"]
@@ -21,7 +22,7 @@ flowchart LR
   PICK --> COPY["Copy quote: navigator.clipboard.writeText"]
   COPY -->|สำเร็จ| OK["Copied to the clipboard"]
   COPY -->|"ล้ม"| FAILMSG["แสดงข้อความว่าคัดลอกไม่ได้"]
-  PAGE -->|error| SENTRY["Sentry (ถ้ามี DSN, ตัดข้อมูลส่วนตัว)"]
+  PAGE -->|error| SENTRY["Sentry (ถ้ามี DSN; beforeSend ลบ request/user/breadcrumbs/extra, เก็บเฉพาะ contexts ของแพลตฟอร์ม, ตัด ?query/#hash ในข้อความ/ชื่อไฟล์/transaction)"]
   CLIENT["MCP client"] --> MCP["POST /api/mcp: get_all, get_by_id, search"]
   MCP -->|"id/tool/method ไม่รู้จัก"| ERR["JSON-RPC error, 400"]
 ```
@@ -32,7 +33,7 @@ Sources: `lib/quotes.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mc
 
 ## To-Be
 
-ไม่มี To-Be ที่เขียนไว้ (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำและข้อจำกัดที่รู้)
+ยังไม่มี To-Be ของตัวผลิตภัณฑ์ แต่มีเป้าหมายด้าน deploy ที่บันทึกไว้ (D9: ผูก Vercel Git กับรีโปนี้; สถานะ [ต้องยืนยัน]) (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำและข้อจำกัดที่รู้)
 
 ## Gap
 
@@ -40,7 +41,7 @@ Sources: `lib/quotes.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mc
 |---|---|---|---|---|
 | G1 | ไม่มี To-Be ของกระบวนการ → owner กำหนดว่าจะเพิ่มความสามารถ (แหล่งคำคม, export ภาพ) หรือคงเป็นเดโม | decide | owner | ไม่มีใน `PRODUCT.md` / `specs/` |
 | G2 | README ว่า reload ล้างใบที่เก็บไว้ แต่โค้ดเก็บใน localStorage → เอกสารตรงกับโค้ด | todo | claude | `lib/use-stored-state.ts`, `lib/quotes.ts` (`SAVED_KEY`) เทียบ `README.md` §What it does not do |
-| G3 | push main ไม่ deploy (Vercel Git link ชี้รีโปเก่า) → ผูก Vercel Git | decide | owner | `PRODUCT.md` §Live URL and deploy state (D9) |
+| G3 | push main ไม่ deploy ตามสถานะที่บันทึกใน PRODUCT.md (Vercel Git link ชี้รีโปเก่า) → ตรวจ Git link และเวอร์ชันที่ production รัน แล้วผูก Vercel Git [ต้องยืนยัน] | decide | owner | `PRODUCT.md` §Live URL and deploy state (D9) |
 
 ## Open questions
 
