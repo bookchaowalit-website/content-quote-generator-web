@@ -23,8 +23,8 @@ flowchart LR
   COPY -->|สำเร็จ| OK["Copied to the clipboard"]
   COPY -->|"ล้ม"| FAILMSG["แสดงข้อความว่าคัดลอกไม่ได้"]
   PAGE -->|error| SENTRY["Sentry (ถ้ามี DSN; beforeSend ลบ request/user/breadcrumbs/extra, เก็บเฉพาะ contexts ของแพลตฟอร์ม, ตัด ?query/#hash ในข้อความ/ชื่อไฟล์/transaction)"]
-  CLIENT["MCP client"] --> MCP["POST /api/mcp: get_all, get_by_id, search"]
-  MCP -->|"id/tool/method ไม่รู้จัก"| ERR["JSON-RPC error, 400"]
+  CLIENT["MCP client"] --> MCP["POST /api/mcp: tools/list, tools/call (params.name = get_all, get_by_id, search)"]
+  MCP -->|"quote ID/tool/method ไม่รู้จัก"| ERR["JSON-RPC error, 400"]
 ```
 
 Sources: `lib/quotes.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
