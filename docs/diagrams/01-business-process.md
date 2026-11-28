@@ -10,7 +10,7 @@ Last reviewed: 2026-11-28 · commit `febe3c9`
 flowchart LR
   AUTHOR["owner/AI แก้ QUOTES ใน lib/quotes.ts"] --> PR["push / PR"]
   PR --> CI["CI: lint, typecheck, tests, build, security scan (ไม่ deploy)"]
-  OWNER["owner รัน Vercel CLI"] --> DEPLOY["Vercel production [ต้องยืนยัน: Git link และเวอร์ชันที่รันจริง]"]
+  PUSHMAIN["push main"] -.->|"แยกจาก CI (Vercel Git ไม่ผ่าน ci.yml)"| DEPLOY["Vercel Git link deploy push ไป main (ตรวจ 2026-11-28)"]
   VISITOR["ผู้เยี่ยมชม"] --> PAGE["หน้า / (App shell, client component)"]
   DEPLOY --> PAGE
   PAGE --> LOAD["อ่าน localStorage quote-desk-saved-v1 ผ่าน parseSaved"]
@@ -29,11 +29,11 @@ flowchart LR
 
 Sources: `lib/quotes.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mcp/route.ts`, `lib/sentry.ts`, `.github/workflows/ci.yml`, `README.md`, `PRODUCT.md`
 
-หมายเหตุ: `README.md` ยังเขียนว่าใบที่เก็บไว้ไม่ถูกบันทึกและ reload จะล้าง แต่โค้ดและ `PRODUCT.md` ระบุว่าเก็บใน `localStorage` (`quote-desk-saved-v1`). `PRODUCT.md` ระบุว่า Vercel Git link ชี้รีโปเก่า ไม่ deploy จาก push main: สถานะปัจจุบัน [ต้องยืนยัน]. คำที่มาของคำคมไม่มีการอ้างอิงแหล่ง
+หมายเหตุ: `README.md` ยังเขียนว่าใบที่เก็บไว้ไม่ถูกบันทึกและ reload จะล้าง แต่โค้ดและ `PRODUCT.md` ระบุว่าเก็บใน `localStorage` (`quote-desk-saved-v1`). Vercel Git link ของโปรเจกต์ `bookchaowalit-quote-generator-frontend` deploy push ไป `main` (ตรวจผ่าน Vercel API 2026-11-28; production รันตรงกับ `main` HEAD d83a35a (deploy ผ่าน Vercel Git, ตรวจ 2026-11-28)). คำที่มาของคำคมไม่มีการอ้างอิงแหล่ง
 
 ## To-Be
 
-ยังไม่มี To-Be ของตัวผลิตภัณฑ์ แต่มีเป้าหมายด้าน deploy ที่บันทึกไว้ (D9: ผูก Vercel Git กับรีโปนี้; สถานะ [ต้องยืนยัน]) (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำและข้อจำกัดที่รู้)
+ยังไม่มี To-Be ของตัวผลิตภัณฑ์ ส่วนงาน deploy D9 (ผูก Vercel Git กับรีโปนี้) เสร็จแล้ว ตรวจ 2026-11-28 (`PRODUCT.md` ระบุเฉพาะสิ่งที่ไม่ทำและข้อจำกัดที่รู้)
 
 ## Gap
 
@@ -41,7 +41,7 @@ Sources: `lib/quotes.ts`, `lib/use-stored-state.ts`, `app/page.tsx`, `app/api/mc
 |---|---|---|---|---|
 | G1 | ไม่มี To-Be ของกระบวนการ → owner กำหนดว่าจะเพิ่มความสามารถ (แหล่งคำคม, export ภาพ) หรือคงเป็นเดโม | decide | owner | ไม่มีใน `PRODUCT.md` / `specs/` |
 | G2 | README ว่า reload ล้างใบที่เก็บไว้ แต่โค้ดเก็บใน localStorage → เอกสารตรงกับโค้ด | todo | claude | `lib/use-stored-state.ts`, `lib/quotes.ts` (`SAVED_KEY`) เทียบ `README.md` §What it does not do |
-| G3 | push main ไม่ deploy ตามสถานะที่บันทึกใน PRODUCT.md (Vercel Git link ชี้รีโปเก่า) → ตรวจ Git link และเวอร์ชันที่ production รัน แล้วผูก Vercel Git [ต้องยืนยัน] | decide | owner | `PRODUCT.md` §Live URL and deploy state (D9) |
+| G3 | push main ไม่ deploy ตามสถานะที่บันทึกใน PRODUCT.md (Vercel Git link ชี้รีโปเก่า) → ตรวจ Git link และเวอร์ชันที่ production รัน แล้วผูก Vercel Git | done | owner | `PRODUCT.md` §Live URL and deploy state (D9); Vercel API 2026-11-28: project `bookchaowalit-quote-generator-frontend` Git link → `bookchaowalit-website/content-quote-generator-web`, production branch `main` |
 
 ## Open questions
 
