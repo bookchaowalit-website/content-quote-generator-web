@@ -4,7 +4,7 @@ A small quote deck: five authored quotes you can pick from a list or "deal" at r
 row), mark as kept for this page view, and copy to the clipboard as `“text” — author`. Sample data only, kept in the
 code.
 
-Live: https://quote-generator.bookchaowalit.com (deployed by Vercel CLI; it can lag `main`, see `PRODUCT.md`).
+Live: https://quote-generator.bookchaowalit.com (deployed by Vercel Git on push to `main`, see `PRODUCT.md`).
 
 ## What it does not do
 

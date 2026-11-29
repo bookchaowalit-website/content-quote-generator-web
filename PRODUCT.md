@@ -42,11 +42,9 @@ A portfolio visitor who wants a calm card UI: pick, deal, keep and copy a quote.
 ## Live URL and deploy state
 
 - Live: https://quote-generator.bookchaowalit.com (HTTP 200 on 2026-10-23).
-- The Vercel project `bookchaowalit-quote-generator-frontend` is deployed only by CLI. Last production deployment:
-  2026-10-23 (CLI, commit 893be49, the Next 16.4.2 CVE patch). Its Git link names the old repository
-  (`bookchaowalit/bookchaowalit-quote-generator-frontend`), so a push to `main` does not deploy: the live site lags
-  `main` (no Sentry, old template MCP route) until the owner reconnects Vercel Git to this repository (owner action
-  D9).
+- The Vercel project `bookchaowalit-quote-generator-frontend` is Git-linked to this repository with production branch
+  `main`, so a push to `main` starts a production deploy (production updates once the build succeeds) (verified 2026-11-28 via the Vercel API). On that date production was main HEAD
+  d83a35a, deployed via Vercel Git. CI and the Vercel deploy run separately.
 - `NEXT_PUBLIC_SENTRY_DSN` is set on the Vercel project (Sentry project `content-quote-generator-web`, org
   `personal-yu0`).
 
